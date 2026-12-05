@@ -2,6 +2,16 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18515236168"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18515236168');
+</script>
+<script src="/ads.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Transfer privado en Bariloche · Minibús y van | Nativo</title>
 <meta name="description" content="Transfer y traslados privados en minibús (van) para hasta 17 pasajeros en Bariloche: aeropuerto BRC, Cerro Catedral, Llao Llao, Circuito Chico y El Bolsón. Cotizá online.">
@@ -446,7 +456,7 @@ var LOGO_GREEN = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAYAAADN
   }
   function respuesta(r, v) {
     if (!r || typeof r !== 'object') { falloGeneral(v); return; }
-    if (r.ok === true) { mostrar(mode === 'transfer' ? (r.servicio === 'solo_paquetes' ? htmlSoloPaquetes(r, v) : htmlTraslado(r, v)) : htmlPaquete(r, v)); pedirMail(r.codigo); return; }
+    if (r.ok === true) { mostrar(mode === 'transfer' ? (r.servicio === 'solo_paquetes' ? htmlSoloPaquetes(r, v) : htmlTraslado(r, v)) : htmlPaquete(r, v)); pedirMail(r.codigo); if (window.nativoConv) window.nativoConv('cotizacion'); return; }
     var m = r.motivo;
     if (m === 'datos_invalidos') {
       var mapa = { nombre: 'nombre', mail: 'mail', whatsapp: 'whatsapp', fecha: 'fecha', salida: 'salida', regreso: 'regreso', pax: 'pax', lugar: mode === 'transfer' ? 'origen' : 'punto' };
